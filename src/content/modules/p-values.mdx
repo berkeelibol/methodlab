@@ -1,0 +1,147 @@
+---
+title: "The p-value: its distribution and optional-stopping inflation"
+slug: "p-values"
+description: "Distribution of the p-value under the null and under an effect, and false-positive inflation from optional stopping."
+difficulty: 1
+tags: ["foundations", "inference"]
+sim: "PvalSim"
+column_roles: ["p"]
+status: "live"
+updated: 2026-07-10
+wikipedia:
+  title: "P-value"
+  url: "https://en.wikipedia.org/wiki/P-value"
+  revision_url: "https://en.wikipedia.org/w/index.php?title=P-value&oldid=1360715705"
+search_phrase: "p-value distribution simulation"
+---
+
+import WikiExcerpt from "../../components/core/WikiExcerpt.astro";
+import ReadingList from "../../components/core/ReadingList.astro";
+import PvalSim from "../../components/sims/PvalSim.svelte";
+
+## What is it
+
+<WikiExcerpt
+  article="P-value"
+  url="https://en.wikipedia.org/wiki/P-value"
+  revisionUrl="https://en.wikipedia.org/w/index.php?title=P-value&oldid=1360715705"
+>
+In null-hypothesis significance testing, the p-value is the probability of obtaining test results at least as extreme as the result actually observed, under the assumption that the null hypothesis is correct. A very small p-value means that such an extreme observed outcome would be very unlikely under the null hypothesis. Even though reporting p-values of statistical tests is common practice in academic publications of many quantitative fields, misinterpretation and misuse of p-values is widespread and has been a major topic in mathematics and metascience.
+
+In 2016, the American Statistical Association (ASA) made a formal statement that "p-values do not measure the probability that the studied hypothesis is true, or the probability that the data were produced by random chance alone" and that "a p-value, or statistical significance, does not measure the size of an effect or the importance of a result", and "does not provide a good measure of evidence regarding a model or hypothesis" without "context or other evidence". That said, a 2019 task force by ASA has issued a statement on statistical significance and replicability, concluding with: "p-values and significance tests, when properly applied and interpreted, increase the rigor of the conclusions drawn from data".
+</WikiExcerpt>
+
+{/* TODO(berke): optional framing paragraph in Berke's own words goes here. */}
+
+## Play
+
+{/* TODO(berke): one-line orientation for the simulation (what to try first —
+    e.g. start on "Null effect, one test" and see the flat histogram at the
+    dashed uniform line; switch to "Null + peeking (10 looks)" and watch the
+    spike near 0 and the rejection rate climb well above α in the sentence;
+    toggle "Reveal the generating model" to read the closed-form no-peek power). */}
+
+<PvalSim client:visible />
+
+The simulation draws each study from a normal population and applies a two-sided
+one-sample $z$-test with the standard deviation known ($\sigma = 1$). For a
+sample of size $m$ the statistic, the two-sided p-value, the uniform null
+distribution, and the closed-form power of the single-look test are (Wasserstein
+& Lazar 2016; Simmons, Nelson & Simonsohn 2011):
+
+$$
+z = \frac{\sqrt{m}\,\bar{x}}{\sigma},
+\qquad p = 2\bigl[\,1 - \Phi(\lvert z\rvert)\,\bigr],
+\qquad p \mid H_0 \sim \mathrm{Uniform}(0,1)
+$$
+
+$$
+\text{power} = \Phi\!\bigl(\delta\sqrt{n} - z_{1-\alpha/2}\bigr)
+             + \Phi\!\bigl(-\delta\sqrt{n} - z_{1-\alpha/2}\bigr)
+$$
+
+With $L$ interim looks at sample sizes $m_k = \operatorname{round}(nk/L)$, the
+study rejects if $p < \alpha$ at *any* look; stopping at the first significant
+look inflates the false-positive rate above $\alpha$ under $H_0$.
+
+<dl class="symbol-legend">
+  <div><dt>$\bar{x}$</dt><dd>sample mean of the current look's observations</dd></div>
+  <div><dt>$\Phi$</dt><dd>standard-normal cumulative distribution function</dd></div>
+  <div><dt>$\delta$</dt><dd>true effect (mean of the data-generating $N(\delta, 1)$; $\delta = 0$ is the null)</dd></div>
+  <div><dt>$n$</dt><dd>sample size per study (final look)</dd></div>
+  <div><dt>$\alpha$</dt><dd>significance level; $z_{1-\alpha/2}$ is the two-sided critical value</dd></div>
+  <div><dt>$L$</dt><dd>number of equally spaced interim looks (optional stopping)</dd></div>
+</dl>
+
+### With your data
+
+{/* TODO(berke): instructions for the upload flow (one column of p-values from
+    your own analyses; map the p column; values outside 0 < p ≤ 1 are dropped;
+    the histogram is compared against the flat Uniform(0,1) reference). */}
+
+<PvalSim client:visible mode="upload" />
+
+## Readings
+
+{/* TODO(berke): write each "why it's here" line; the component renders a TODO
+    placeholder until then. Every citation below is DOI-verified (Crossref). */}
+
+<ReadingList
+  entries={[
+    {
+      authors: "Wasserstein, R. L., & Lazar, N. A.",
+      year: 2016,
+      title: "The ASA statement on p-values: Context, process, and purpose",
+      venue: "The American Statistician, 70(2), 129–133",
+      doi_or_url: "https://doi.org/10.1080/00031305.2016.1154108",
+      why: "",
+    },
+    {
+      authors: "Greenland, S., Senn, S. J., Rothman, K. J., Carlin, J. B., Poole, C., Goodman, S. N., & Altman, D. G.",
+      year: 2016,
+      title: "Statistical tests, P values, confidence intervals, and power: A guide to misinterpretations",
+      venue: "European Journal of Epidemiology, 31(4), 337–350",
+      doi_or_url: "https://doi.org/10.1007/s10654-016-0149-3",
+      why: "",
+    },
+    {
+      authors: "Simmons, J. P., Nelson, L. D., & Simonsohn, U.",
+      year: 2011,
+      title: "False-positive psychology: Undisclosed flexibility in data collection and analysis allows presenting anything as significant",
+      venue: "Psychological Science, 22(11), 1359–1366",
+      doi_or_url: "https://doi.org/10.1177/0956797611417632",
+      why: "",
+    },
+    {
+      authors: "Benjamin, D. J., Berger, J. O., Johannesson, M., Nosek, B. A., Wagenmakers, E.-J., Berk, R., … Johnson, V. E.",
+      year: 2018,
+      title: "Redefine statistical significance",
+      venue: "Nature Human Behaviour, 2(1), 6–10",
+      doi_or_url: "https://doi.org/10.1038/s41562-017-0189-z",
+      why: "",
+    },
+  ]}
+/>
+
+<style>{`
+  .symbol-legend {
+    display: grid;
+    gap: var(--space-2xs);
+    margin: var(--space-s) 0 0;
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+  .symbol-legend > div {
+    display: flex;
+    gap: var(--space-s);
+    align-items: baseline;
+  }
+  .symbol-legend dt {
+    min-width: 4.5rem;
+    margin: 0;
+    font-weight: 600;
+  }
+  .symbol-legend dd {
+    margin: 0;
+  }
+`}</style>

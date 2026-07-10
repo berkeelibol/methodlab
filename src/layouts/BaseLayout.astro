@@ -1,0 +1,92 @@
+---
+import '../styles/tokens.css';
+import 'katex/dist/katex.min.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a href={import.meta.env.BASE_URL}>MethodLab</a>
+        <span class="site-header__sep">·</span>
+        <a class="site-header__about" href={`${import.meta.env.BASE_URL}about/`}>About</a>
+      </div>
+    </header>
+
+    <main id="main" class="wrap site-main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>
+          Wikipedia excerpts are{' '}<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+          All simulations run in your browser; no data leaves your computer.
+          <!-- TODO(berke): About/portfolio link, contact. -->
+        </p>
+      </div>
+    </footer>
+
+    <style>
+      .skip {
+        position: absolute;
+        left: -9999px;
+        top: 0;
+        background: var(--paper);
+        border: 1px solid var(--line-strong);
+        padding: var(--space-xs) var(--space-s);
+        z-index: 10;
+      }
+      .skip:focus {
+        left: var(--space-s);
+        top: var(--space-s);
+      }
+
+      .site-header {
+        border-bottom: 1px solid var(--line);
+        padding-block: var(--space-s);
+        font-family: var(--font-serif);
+        font-weight: bold;
+      }
+      .site-header__sep {
+        color: var(--ink-faint);
+        font-weight: normal;
+        margin-inline: var(--space-2xs);
+      }
+      .site-header__about {
+        font-weight: normal;
+        font-size: var(--step--1);
+      }
+
+      .site-main {
+        padding-block: var(--space-l);
+        min-height: 60vh;
+      }
+
+      .site-footer {
+        border-top: 1px solid var(--line);
+        padding-block: var(--space-m);
+        color: var(--ink-faint);
+        font-size: var(--step--1);
+      }
+      .site-footer p {
+        margin: 0;
+      }
+    </style>
+  </body>
+</html>

@@ -1,0 +1,138 @@
+---
+title: "Network models: the partial-correlation network"
+slug: "network-models"
+description: "Gaussian graphical models: estimating a partial-correlation network and its edge instability at small n."
+difficulty: 4
+tags: ["measurement", "psychometrics", "networks"]
+sim: "NetworkSim"
+column_roles: ["item1", "item2", "item3", "item4", "item5", "item6"]
+status: "live"
+updated: 2026-07-10
+wikipedia:
+  title: "Partial correlation"
+  url: "https://en.wikipedia.org/wiki/Partial_correlation"
+  revision_url: "https://en.wikipedia.org/w/index.php?title=Partial_correlation&oldid=1354988029"
+search_phrase: "partial correlation network"
+---
+
+import WikiExcerpt from "../../components/core/WikiExcerpt.astro";
+import ReadingList from "../../components/core/ReadingList.astro";
+import NetworkSim from "../../components/sims/NetworkSim.svelte";
+
+## What is it
+
+<WikiExcerpt
+  article="Partial correlation"
+  url="https://en.wikipedia.org/wiki/Partial_correlation"
+  revisionUrl="https://en.wikipedia.org/w/index.php?title=Partial_correlation&oldid=1354988029"
+>
+In probability theory and statistics, partial correlation measures the degree of association between two random variables, with the effect of a set of controlling random variables removed. When determining the numerical relationship between two variables of interest, using their correlation coefficient will give misleading results if there is another confounding variable that is numerically related to both variables of interest. This misleading information can be avoided by controlling for the confounding variable, which is done by computing the partial correlation coefficient. This is precisely the motivation for including other right-side variables in a multiple regression; but while multiple regression gives unbiased results for the effect size, it does not give a numerical value of a measure of the strength of the relationship between the two variables of interest.
+</WikiExcerpt>
+
+{/* TODO(berke): optional framing paragraph in Berke's own words goes here. */}
+
+## Play
+
+{/* TODO(berke): one-line orientation for the simulation (what to try first —
+    e.g. start on "Sparse chain" and read the estimated network against the true
+    one under "Reveal the generating model"; switch to "Empty network
+    (independence)" and see every edge shrink toward zero; then "Tiny n:
+    unstable edges" and watch the stability strip fan out; drag n down to p or
+    below to trigger the singular-covariance warning). */}
+
+<NetworkSim client:visible />
+
+The partial-correlation edges of the Gaussian graphical model, from the
+precision matrix $K = \Sigma^{-1}$, and their conditional-independence zero
+condition (Epskamp & Fried 2018):
+
+$$
+\mathrm{pcor}_{ij} = -\frac{k_{ij}}{\sqrt{k_{ii}\,k_{jj}}},
+\qquad
+K = \Sigma^{-1}
+$$
+
+<dl class="symbol-legend">
+  <div><dt>$\mathrm{pcor}_{ij}$</dt><dd>partial correlation of variables $i$ and $j$, controlling for all the others</dd></div>
+  <div><dt>$K$</dt><dd>precision matrix (inverse of the covariance matrix)</dd></div>
+  <div><dt>$k_{ij}$</dt><dd>entry $(i, j)$ of $K$</dd></div>
+  <div><dt>$\Sigma$</dt><dd>covariance matrix of the $p$ variables</dd></div>
+  <div><dt>$p$</dt><dd>number of variables (network nodes)</dd></div>
+  <div><dt>$n$</dt><dd>number of observations</dd></div>
+</dl>
+
+### With your data
+
+{/* TODO(berke): instructions for the upload flow (wide format: one row per
+    case, one column per item; choose the item count and map 3–8 numeric item
+    columns; rows with any blank or non-numeric item cell are dropped with a
+    count; when the kept sample size n is not greater than p the sample
+    covariance is singular and the network cannot be estimated without
+    regularization). */}
+
+<NetworkSim client:visible mode="upload" />
+
+## Readings
+
+{/* TODO(berke): write each "why it's here" line; the component renders a TODO
+    placeholder until then. Every citation below is DOI-verified (Crossref). */}
+
+<ReadingList
+  entries={[
+    {
+      authors: "Borsboom, D., & Cramer, A. O. J.",
+      year: 2013,
+      title: "Network analysis: An integrative approach to the structure of psychopathology",
+      venue: "Annual Review of Clinical Psychology, 9, 91–121",
+      doi_or_url: "https://doi.org/10.1146/annurev-clinpsy-050212-185608",
+      why: "",
+    },
+    {
+      authors: "Epskamp, S., & Fried, E. I.",
+      year: 2018,
+      title: "A tutorial on regularized partial correlation networks",
+      venue: "Psychological Methods, 23(4), 617–634",
+      doi_or_url: "https://doi.org/10.1037/met0000167",
+      why: "",
+    },
+    {
+      authors: "Epskamp, S., Borsboom, D., & Fried, E. I.",
+      year: 2018,
+      title: "Estimating psychological networks and their accuracy: A tutorial paper",
+      venue: "Behavior Research Methods, 50(1), 195–212",
+      doi_or_url: "https://doi.org/10.3758/s13428-017-0862-1",
+      why: "",
+    },
+    {
+      authors: "Borsboom, D.",
+      year: 2017,
+      title: "A network theory of mental disorders",
+      venue: "World Psychiatry, 16(1), 5–13",
+      doi_or_url: "https://doi.org/10.1002/wps.20375",
+      why: "",
+    },
+  ]}
+/>
+
+<style>{`
+  .symbol-legend {
+    display: grid;
+    gap: var(--space-2xs);
+    margin: var(--space-s) 0 0;
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+  .symbol-legend > div {
+    display: flex;
+    gap: var(--space-s);
+    align-items: baseline;
+  }
+  .symbol-legend dt {
+    min-width: 4.5rem;
+    margin: 0;
+    font-weight: 600;
+  }
+  .symbol-legend dd {
+    margin: 0;
+  }
+`}</style>

@@ -1,0 +1,124 @@
+/*
+ * MethodLab design tokens — utility-first, plain-web look (owner's principles:
+ * simple 2000s/2010s feel, short text, no decoration for its own sake).
+ * Token NAMES are load-bearing (components reference them); keep names, change values.
+ */
+:root {
+  /* --- Type --- */
+  --font-serif: Georgia, "Times New Roman", Times, serif;
+  --font-sans: Verdana, Geneva, Arial, Helvetica, sans-serif;
+  --font-mono: "Courier New", Courier, Menlo, monospace;
+
+  --step--1: 0.8125rem;
+  --step-0: 1rem;
+  --step-1: 1.125rem;
+  --step-2: 1.375rem;
+  --step-3: 1.625rem;
+  --step-4: 1.75rem;
+
+  /* --- Color --- */
+  --ink: #000000;
+  --ink-soft: #333333;
+  --ink-faint: #666666;
+  --paper: #ffffff;
+  --paper-raised: #ffffff;
+  --line: #cccccc;
+  --line-strong: #999999;
+  --accent: #0645ad; /* classic link blue */
+  --accent-soft: #3366bb;
+  --accent-wash: #f2f2f2;
+  --highlight: #0645ad;
+  --highlight-wash: #eeeeee;
+  --warn: #990000;
+  --warn-wash: #f2f2f2;
+
+  /* --- Space --- */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-s: 0.75rem;
+  --space-m: 1rem;
+  --space-l: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+
+  --measure: 100%;
+  --radius: 0;
+  --radius-lg: 0;
+  --shadow: none;
+  --ring: 0 0 0 2px var(--highlight-wash);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: var(--step-0);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif);
+  font-weight: bold;
+  line-height: 1.2;
+  color: var(--ink);
+  margin: 0 0 var(--space-s);
+}
+
+h1 {
+  font-size: var(--step-3);
+}
+h2 {
+  font-size: var(--step-2);
+}
+h3 {
+  font-size: var(--step-1);
+}
+
+a {
+  color: var(--accent);
+}
+a:visited {
+  color: #551a8b;
+}
+a:hover {
+  color: var(--accent-soft);
+}
+
+code,
+pre,
+kbd {
+  font-family: var(--font-mono);
+  font-size: 0.95em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--highlight);
+  outline-offset: 1px;
+}
+
+.wrap {
+  width: min(100% - 2 * var(--space-m), 50rem);
+  margin-inline: auto;
+}
+
+.prose {
+  max-width: none;
+}
+
+.prose > * + * {
+  margin-top: var(--space-m);
+}

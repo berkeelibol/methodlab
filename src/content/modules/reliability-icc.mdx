@@ -1,0 +1,137 @@
+---
+title: "Reliability & the intraclass correlation (ICC)"
+slug: "reliability-icc"
+description: "ICC(1), ICC(2,1), ICC(3,1) from simulated rater data; Shrout & Fleiss (1979) example included."
+difficulty: 2
+tags: ["measurement", "psychometrics", "reliability"]
+sim: "IccSim"
+column_roles: ["id", "rater", "score"]
+status: "live"
+updated: 2026-07-09
+wikipedia:
+  title: "Intraclass correlation"
+  url: "https://en.wikipedia.org/wiki/Intraclass_correlation"
+  revision_url: "https://en.wikipedia.org/w/index.php?title=Intraclass_correlation&oldid=1344081038"
+search_phrase: "Intraclass correlation (ICC), interactive simulation"
+---
+
+import WikiExcerpt from "../../components/core/WikiExcerpt.astro";
+import ReadingList from "../../components/core/ReadingList.astro";
+import IccSim from "../../components/sims/IccSim.svelte";
+
+## What is it
+
+<WikiExcerpt
+  article="Intraclass correlation"
+  url="https://en.wikipedia.org/wiki/Intraclass_correlation"
+  revisionUrl="https://en.wikipedia.org/w/index.php?title=Intraclass_correlation&oldid=1344081038"
+>
+In statistics, the intraclass correlation, or the intraclass correlation coefficient (ICC), is a descriptive statistic that can be used when quantitative measurements are made on units that are organized into groups. It describes how strongly units in the same group resemble each other. While it is viewed as a type of correlation, unlike most other correlation measures, it operates on data structured as groups rather than data structured as paired observations.
+
+The intraclass correlation is commonly used to quantify the degree to which individuals with a fixed degree of relatedness (e.g. full siblings) resemble each other in terms of a quantitative trait (see heritability). Another prominent application is the assessment of consistency or reproducibility of quantitative measurements made by different observers measuring the same quantity.
+</WikiExcerpt>
+
+{/* TODO(berke): optional framing paragraph in Berke's own words goes here. */}
+
+## Play
+
+{/* TODO(berke): one-line orientation for the simulation (what to try first —
+    e.g. start on "Rater bias" and toggle "Reveal the generating model"). */}
+
+<IccSim client:visible />
+
+The three single-measure coefficients (Shrout & Fleiss 1979; McGraw & Wong 1996),
+from the two-way ANOVA mean squares:
+
+$$
+\mathrm{ICC}(1) = \frac{\mathrm{BMS} - \mathrm{WMS}}{\mathrm{BMS} + (k-1)\,\mathrm{WMS}}
+$$
+
+$$
+\mathrm{ICC}(A,1) = \frac{\mathrm{BMS} - \mathrm{EMS}}{\mathrm{BMS} + (k-1)\,\mathrm{EMS} + \tfrac{k}{n}\,(\mathrm{JMS} - \mathrm{EMS})}
+$$
+
+$$
+\mathrm{ICC}(C,1) = \frac{\mathrm{BMS} - \mathrm{EMS}}{\mathrm{BMS} + (k-1)\,\mathrm{EMS}}
+$$
+
+<dl class="symbol-legend">
+  <div><dt>$n$</dt><dd>number of subjects (targets)</dd></div>
+  <div><dt>$k$</dt><dd>number of raters (judges)</dd></div>
+  <div><dt>$\mathrm{BMS}$</dt><dd>between-subjects mean square</dd></div>
+  <div><dt>$\mathrm{JMS}$</dt><dd>between-raters mean square</dd></div>
+  <div><dt>$\mathrm{EMS}$</dt><dd>residual (error) mean square</dd></div>
+  <div><dt>$\mathrm{WMS}$</dt><dd>within-subjects mean square (one-way)</dd></div>
+</dl>
+
+### With your data
+
+{/* TODO(berke): instructions for the upload flow (long format: one row per
+    subject–rater rating; map id, rater, score). */}
+
+<IccSim client:visible mode="upload" />
+
+## Readings
+
+{/* TODO(berke): write each "why it's here" line; the component renders a TODO
+    placeholder until then. Every citation below is DOI-verified (Crossref). */}
+
+<ReadingList
+  entries={[
+    {
+      authors: "Shrout, P. E., & Fleiss, J. L.",
+      year: 1979,
+      title: "Intraclass correlations: Uses in assessing rater reliability",
+      venue: "Psychological Bulletin, 86(2), 420–428",
+      doi_or_url: "https://doi.org/10.1037/0033-2909.86.2.420",
+      why: "",
+    },
+    {
+      authors: "McGraw, K. O., & Wong, S. P.",
+      year: 1996,
+      title: "Forming inferences about some intraclass correlation coefficients",
+      venue: "Psychological Methods, 1(1), 30–46",
+      doi_or_url: "https://doi.org/10.1037/1082-989X.1.1.30",
+      why: "",
+    },
+    {
+      authors: "Koo, T. K., & Li, M. Y.",
+      year: 2016,
+      title: "A guideline of selecting and reporting intraclass correlation coefficients for reliability research",
+      venue: "Journal of Chiropractic Medicine, 15(2), 155–163",
+      doi_or_url: "https://doi.org/10.1016/j.jcm.2016.02.012",
+      why: "",
+    },
+    {
+      authors: "Cicchetti, D. V.",
+      year: 1994,
+      title: "Guidelines, criteria, and rules of thumb for evaluating normed and standardized assessment instruments in psychology",
+      venue: "Psychological Assessment, 6(4), 284–290",
+      doi_or_url: "https://doi.org/10.1037/1040-3590.6.4.284",
+      why: "",
+    },
+  ]}
+/>
+
+<style>{`
+  .symbol-legend {
+    display: grid;
+    gap: var(--space-2xs);
+    margin: var(--space-s) 0 0;
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+  .symbol-legend > div {
+    display: flex;
+    gap: var(--space-s);
+    align-items: baseline;
+  }
+  .symbol-legend dt {
+    min-width: 4.5rem;
+    margin: 0;
+    font-weight: 600;
+  }
+  .symbol-legend dd {
+    margin: 0;
+  }
+`}</style>

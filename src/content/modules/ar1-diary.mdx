@@ -1,0 +1,147 @@
+---
+title: "Within-person dynamics: the AR(1) daily-diary simulator"
+slug: "ar1-diary"
+description: "AR(1) diary series for many persons: inertia, ACF, small-T estimation bias."
+difficulty: 3
+tags: ["longitudinal", "experience-sampling", "psychometrics"]
+sim: "Ar1Sim"
+column_roles: ["id", "time", "value"]
+status: "live"
+updated: 2026-07-09
+wikipedia:
+  title: "Autoregressive model"
+  url: "https://en.wikipedia.org/wiki/Autoregressive_model"
+  revision_url: "https://en.wikipedia.org/w/index.php?title=Autoregressive_model&oldid=1358105099"
+search_phrase: "AR(1) simulation daily diary data"
+---
+
+import WikiExcerpt from "../../components/core/WikiExcerpt.astro";
+import ReadingList from "../../components/core/ReadingList.astro";
+import Ar1Sim from "../../components/sims/Ar1Sim.svelte";
+
+## What is it
+
+<WikiExcerpt
+  article="Autoregressive model"
+  url="https://en.wikipedia.org/wiki/Autoregressive_model"
+  revisionUrl="https://en.wikipedia.org/w/index.php?title=Autoregressive_model&oldid=1358105099"
+>
+In statistics, an autoregressive (AR) model is a modelled representation of a type of random process. It can be used to describe time-varying processes from many natural and artificial sources. The model specifies output variables that are dependent linearly on their own previous values on a stochastic basis. The model is in the form of a stochastic difference equation (or recurrence relation) which should not be confused with a differential equation. Together with the moving-average (MA) model, it is a special case and key component of the more general autoregressive–moving-average (ARMA) and autoregressive integrated moving average (ARIMA) models of time series, which have a more complicated stochastic structure; it is also a special case of the vector autoregressive model (VAR), which consists of a system of more than one interlocking stochastic difference equation in more than one evolving random variable.
+
+Another important extension is the time-varying autoregressive (TVAR) model, where the autoregressive coefficients are allowed to change over time to model evolving or non-stationary processes. TVAR models are widely applied in cases where the underlying dynamics of the system are not constant, such as in sensors time series modelling, climate science, economics and finance (as econometrics), signal processing, telecommunications, radar systems, and biological signals.
+
+Unlike the moving-average (MA) model, the autoregressive model is not always stationary; non-stationarity can arise either due to the presence of a unit root or due to time-varying model parameters, as in time-varying autoregressive models.
+</WikiExcerpt>
+
+{/* TODO(berke): optional framing paragraph in Berke's own words goes here. */}
+
+## Play
+
+{/* TODO(berke): one-line orientation for the simulation (what to try first —
+    e.g. start on "Tiny T" and toggle "Reveal the generating model" to see φ̂
+    sit below the true φ). */}
+
+<Ar1Sim client:visible />
+
+The mean-centered AR(1) process (Bolger & Laurenceau 2013; Hamaker & Wichers 2017),
+its stationary standard deviation, its theoretical autocorrelation, and the
+per-person lag-1 OLS estimator of the inertia $\phi$:
+
+$$
+y_t = \mu_p + \phi\,(y_{t-1} - \mu_p) + \varepsilon_t,
+\qquad \varepsilon_t \sim \mathcal{N}(0,\ \sigma^2),
+\qquad \mu_p \sim \mathcal{N}(\mu,\ \tau^2)
+$$
+
+$$
+\operatorname{SD}(y_t) = \frac{\sigma}{\sqrt{1-\phi^2}}
+\qquad\quad
+\rho(k) = \phi^{\,k}
+\qquad\quad
+\hat{\phi} = \frac{\sum_{t=2}^{T} (y_{t-1}-\bar{y}_{-})(y_t-\bar{y}_{+})}{\sum_{t=2}^{T} (y_{t-1}-\bar{y}_{-})^2}
+$$
+
+<dl class="symbol-legend">
+  <div><dt>$\phi$</dt><dd>inertia (lag-1 autoregressive coefficient), shared across persons</dd></div>
+  <div><dt>$\mu_p$</dt><dd>person $p$'s mean; $\mu$ the grand mean of person means</dd></div>
+  <div><dt>$\sigma$</dt><dd>innovation (within-person) standard deviation</dd></div>
+  <div><dt>$\tau$</dt><dd>between-person standard deviation of the means</dd></div>
+  <div><dt>$\varepsilon_t$</dt><dd>innovation (shock) at time $t$</dd></div>
+  <div><dt>$T$</dt><dd>number of time points per person</dd></div>
+  <div><dt>$\rho(k)$</dt><dd>theoretical autocorrelation at lag $k$</dd></div>
+  <div><dt>$\bar{y}_{-},\ \bar{y}_{+}$</dt><dd>means of the lagged ($y_1..y_{T-1}$) and current ($y_2..y_T$) values</dd></div>
+</dl>
+
+### With your data
+
+{/* TODO(berke): instructions for the upload flow (long format: one row per
+    person–day observation; map id, time, value; series are sorted by time
+    within person and short series are dropped). */}
+
+<Ar1Sim client:visible mode="upload" />
+
+## Readings
+
+{/* TODO(berke): write each "why it's here" line; the component renders a TODO
+    placeholder until then. Every citation below is DOI-verified (Crossref); the
+    book is verified via the publisher page. */}
+
+<ReadingList
+  entries={[
+    {
+      authors: "Kuppens, P., Allen, N. B., & Sheeber, L. B.",
+      year: 2010,
+      title: "Emotional inertia and psychological maladjustment",
+      venue: "Psychological Science, 21(7), 984–991",
+      doi_or_url: "https://doi.org/10.1177/0956797610372634",
+      why: "",
+    },
+    {
+      authors: "Jongerling, J., Laurenceau, J.-P., & Hamaker, E. L.",
+      year: 2015,
+      title: "A multilevel AR(1) model: Allowing for inter-individual differences in trait-scores, inertia, and innovation variance",
+      venue: "Multivariate Behavioral Research, 50(3), 334–349",
+      doi_or_url: "https://doi.org/10.1080/00273171.2014.1003772",
+      why: "",
+    },
+    {
+      authors: "Hamaker, E. L., & Wichers, M.",
+      year: 2017,
+      title: "No time like the present: Discovering the hidden dynamics in intensive longitudinal data",
+      venue: "Current Directions in Psychological Science, 26(1), 10–15",
+      doi_or_url: "https://doi.org/10.1177/0963721416666518",
+      why: "",
+    },
+    {
+      authors: "Bolger, N., & Laurenceau, J.-P.",
+      year: 2013,
+      title: "Intensive longitudinal methods: An introduction to diary and experience sampling research",
+      venue: "New York: Guilford Press",
+      doi_or_url: "https://www.guilford.com/books/Intensive-Longitudinal-Methods/Bolger-Laurenceau/9781462506781",
+      why: "",
+    },
+  ]}
+/>
+
+<style>{`
+  .symbol-legend {
+    display: grid;
+    gap: var(--space-2xs);
+    margin: var(--space-s) 0 0;
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+  .symbol-legend > div {
+    display: flex;
+    gap: var(--space-s);
+    align-items: baseline;
+  }
+  .symbol-legend dt {
+    min-width: 4.5rem;
+    margin: 0;
+    font-weight: 600;
+  }
+  .symbol-legend dd {
+    margin: 0;
+  }
+`}</style>

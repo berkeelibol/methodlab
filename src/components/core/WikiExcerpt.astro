@@ -1,0 +1,99 @@
+---
+/**
+ * WikiExcerpt — renders a verbatim Wikipedia excerpt as an unmistakable quotation
+ * with a full attribution footer (article link, revision permalink, CC BY-SA 4.0).
+ *
+ * The excerpt text is passed as the default slot. If no excerpt is provided, a
+ * visible styled placeholder is shown — NEVER fabricate the quote here.
+ */
+interface Props {
+  article: string;
+  url: string;
+  revisionUrl: string;
+}
+
+const { article, url, revisionUrl } = Astro.props;
+const hasExcerpt = Astro.slots.has('default');
+const LICENSE_URL = 'https://creativecommons.org/licenses/by-sa/4.0/';
+---
+
+<figure class="wiki-excerpt">
+  {
+    hasExcerpt ? (
+      <blockquote class="wiki-excerpt__quote" cite={revisionUrl}>
+        <slot />
+      </blockquote>
+    ) : (
+      <div class="wiki-excerpt__placeholder">
+        {/* TODO(berke): paste the verbatim Wikipedia excerpt as the default slot. */}
+        Wikipedia excerpt pending
+      </div>
+    )
+  }
+  <figcaption class="wiki-excerpt__attr">
+    <span class="wiki-excerpt__source">
+      From Wikipedia,{' '}<a href={url} rel="noopener">{article}</a>{' '}
+      (<a href={revisionUrl} rel="noopener">this revision</a>)
+    </span>
+    <span class="wiki-excerpt__license">
+      Text available under{' '}<a href={LICENSE_URL} rel="license noopener">CC BY-SA 4.0</a>
+    </span>
+  </figcaption>
+</figure>
+
+<style>
+  .wiki-excerpt {
+    margin: 0;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    background: var(--paper-raised);
+    border-radius: var(--radius);
+    padding: var(--space-m) var(--space-m) var(--space-s);
+    box-shadow: var(--shadow);
+  }
+
+  .wiki-excerpt__quote {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .wiki-excerpt__quote :global(p) {
+    margin: 0 0 var(--space-s);
+  }
+  .wiki-excerpt__quote :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .wiki-excerpt__placeholder {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    color: var(--ink-faint);
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius);
+    padding: var(--space-m);
+    text-align: center;
+  }
+
+  .wiki-excerpt__attr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) var(--space-m);
+    justify-content: space-between;
+    margin-top: var(--space-s);
+    padding-top: var(--space-s);
+    border-top: 1px solid var(--line);
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    color: var(--ink-faint);
+  }
+
+  .wiki-excerpt__attr a {
+    color: var(--ink-soft);
+  }
+  .wiki-excerpt__attr a:hover {
+    color: var(--accent);
+  }
+</style>

@@ -1,0 +1,147 @@
+---
+title: "Bayesian updating: prior, likelihood, and posterior"
+slug: "bayesian-updating"
+description: "Conjugate Bayesian updating: Beta–Bernoulli and Normal–Normal posteriors, credible intervals, and prior sensitivity."
+difficulty: 2
+tags: ["foundations", "bayesian", "inference"]
+sim: "BayesSim"
+column_roles: ["value"]
+status: "live"
+updated: 2026-07-10
+wikipedia:
+  title: "Bayesian inference"
+  url: "https://en.wikipedia.org/wiki/Bayesian_inference"
+  revision_url: "https://en.wikipedia.org/w/index.php?title=Bayesian_inference&oldid=1362847806"
+search_phrase: "bayesian updating simulation"
+---
+
+import WikiExcerpt from "../../components/core/WikiExcerpt.astro";
+import ReadingList from "../../components/core/ReadingList.astro";
+import BayesSim from "../../components/sims/BayesSim.svelte";
+
+## What is it
+
+<WikiExcerpt
+  article="Bayesian inference"
+  url="https://en.wikipedia.org/wiki/Bayesian_inference"
+  revisionUrl="https://en.wikipedia.org/w/index.php?title=Bayesian_inference&oldid=1362847806"
+>
+Bayesian inference (/ˈbeɪziən/ BAY-zee-ən or /ˈbeɪʒən/ BAY-zhən) is a method of statistical inference in which Bayes' theorem is used to calculate a probability of a hypothesis, given prior evidence, and update it as more information becomes available. Fundamentally, Bayesian inference uses a prior distribution to estimate posterior probabilities. Bayesian inference is an important technique in statistics, and especially in mathematical statistics. Bayesian updating is particularly important in the dynamic analysis of a sequence of data. Bayesian inference has found application in a wide range of activities, including science, engineering, philosophy, medicine, sport, psychology, and law. In the philosophy of decision theory, Bayesian inference is closely related to subjective probability, often called "Bayesian probability".
+</WikiExcerpt>
+
+{/* TODO(berke): optional framing paragraph in Berke's own words goes here. */}
+
+## Play
+
+{/* TODO(berke): one-line orientation for the simulation (what to try first —
+    e.g. start on "Flat prior (Beta(1,1))" and watch the posterior track the
+    data; switch to "Prior–data conflict" and see the posterior mean sit
+    between the prior mean and the MLE; then "Data swamp the prior (large n)"
+    and watch it collapse onto the true value; toggle "Reveal the generating
+    model" to read the true θ/μ and the closed-form posterior). */}
+
+<BayesSim client:visible />
+
+The two conjugate updates in the simulation — Beta–Bernoulli for a proportion,
+Normal–Normal with known $\sigma^2 = 1$ for a mean — and their posteriors
+(Etz & Vandekerckhove 2018):
+
+$$
+\theta \sim \mathrm{Beta}(\alpha, \beta), \quad
+k \mid \theta \sim \mathrm{Binomial}(n, \theta)
+\;\Rightarrow\;
+\theta \mid k \sim \mathrm{Beta}(\alpha + k,\ \beta + n - k)
+$$
+
+$$
+\mathbb{E}[\theta \mid k] = \frac{\alpha + k}{\alpha + \beta + n},
+\qquad
+\mu \mid x \sim \mathrm{Normal}\!\left(
+\frac{m_0/s_0^2 + n\bar{x}}{1/s_0^2 + n},\
+\frac{1}{1/s_0^2 + n}
+\right)
+$$
+
+<dl class="symbol-legend">
+  <div><dt>95% CI</dt><dd>equal-tailed credible interval: 2.5%–97.5% posterior quantiles</dd></div>
+  <div><dt>$\alpha,\ \beta$</dt><dd>Beta prior hyperparameters (proportion model)</dd></div>
+  <div><dt>$k$</dt><dd>number of successes in $n$ Bernoulli trials</dd></div>
+  <div><dt>$n$</dt><dd>number of observations</dd></div>
+  <div><dt>$m_0,\ s_0$</dt><dd>Normal prior mean and standard deviation (mean model)</dd></div>
+  <div><dt>$\bar{x}$</dt><dd>sample mean of the observations</dd></div>
+  <div><dt>$\sigma$</dt><dd>known standard deviation of each observation ($\sigma = 1$)</dd></div>
+</dl>
+
+### With your data
+
+{/* TODO(berke): instructions for the upload flow (one numeric column; map the
+    value column; a column of only 0/1 uses the proportion model, any other
+    numeric column uses the mean model with σ known = 1; non-numeric rows are
+    dropped with a count). */}
+
+<BayesSim client:visible mode="upload" />
+
+## Readings
+
+{/* TODO(berke): write each "why it's here" line; the component renders a TODO
+    placeholder until then. Every citation below is DOI-verified (Crossref). */}
+
+<ReadingList
+  entries={[
+    {
+      authors: "van de Schoot, R., Kaplan, D., Denissen, J., Asendorpf, J. B., Neyer, F. J., & van Aken, M. A. G.",
+      year: 2014,
+      title: "A gentle introduction to Bayesian analysis: Applications to developmental research",
+      venue: "Child Development, 85(3), 842–860",
+      doi_or_url: "https://doi.org/10.1111/cdev.12169",
+      why: "",
+    },
+    {
+      authors: "Kruschke, J. K.",
+      year: 2013,
+      title: "Bayesian estimation supersedes the t test",
+      venue: "Journal of Experimental Psychology: General, 142(2), 573–603",
+      doi_or_url: "https://doi.org/10.1037/a0029146",
+      why: "",
+    },
+    {
+      authors: "Wagenmakers, E.-J., Marsman, M., Jamil, T., Ly, A., Verhagen, J., Love, J., Selker, R., Gronau, Q. F., Šmíra, M., Epskamp, S., Matzke, D., Rouder, J. N., & Morey, R. D.",
+      year: 2018,
+      title: "Bayesian inference for psychology. Part I: Theoretical advantages and practical ramifications",
+      venue: "Psychonomic Bulletin & Review, 25(1), 35–57",
+      doi_or_url: "https://doi.org/10.3758/s13423-017-1343-3",
+      why: "",
+    },
+    {
+      authors: "Etz, A., & Vandekerckhove, J.",
+      year: 2018,
+      title: "Introduction to Bayesian inference for psychology",
+      venue: "Psychonomic Bulletin & Review, 25(1), 5–34",
+      doi_or_url: "https://doi.org/10.3758/s13423-017-1262-3",
+      why: "",
+    },
+  ]}
+/>
+
+<style>{`
+  .symbol-legend {
+    display: grid;
+    gap: var(--space-2xs);
+    margin: var(--space-s) 0 0;
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+  .symbol-legend > div {
+    display: flex;
+    gap: var(--space-s);
+    align-items: baseline;
+  }
+  .symbol-legend dt {
+    min-width: 4.5rem;
+    margin: 0;
+    font-weight: 600;
+  }
+  .symbol-legend dd {
+    margin: 0;
+  }
+`}</style>

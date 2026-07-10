@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="About — MethodLab" description="About MethodLab.">
+  <h1>About</h1>
+
+  <p class="pending">Bio pending.<!-- TODO(berke): name, role, short bio. --></p>
+
+  <ul>
+    <li><span class="pending">CV (link pending)</span></li>
+    <li><span class="pending">Contact (pending)</span></li>
+    <li><span class="pending">GitHub (pending)</span></li>
+  </ul>
+
+  <h2>Colophon</h2>
+  <p>
+    Static site built with Astro and Svelte. Charts: Observable Plot. Math:
+    KaTeX. Simulations use seeded pseudo-random generators and run entirely in
+    the browser; uploaded files are parsed locally and never leave your
+    computer. Wikipedia excerpts are{' '}<a
+      href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a
+    >, quoted verbatim with revision links.
+  </p>
+
+  <style>
+    .pending {
+      color: var(--ink-faint);
+      font-family: var(--font-mono);
+      font-size: var(--step--1);
+    }
+    ul {
+      padding-left: 1.25rem;
+    }
+    h2 {
+      margin-top: var(--space-xl);
+    }
+  </style>
+</BaseLayout>

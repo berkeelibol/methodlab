@@ -1,0 +1,120 @@
+---
+/**
+ * ReadingList — renders curated citation entries. The "why it's here" line is
+ * styled distinctly; when it is empty, a TODO-placeholder style renders instead
+ * (Berke writes the "why" himself later).
+ *
+ * NOTE: every real citation must be verified to exist before shipping. Entries
+ * with placeholder fields are clearly marked and are not claims that a source
+ * exists.
+ */
+export interface Reading {
+  authors: string;
+  year: string | number;
+  title: string;
+  venue?: string;
+  doi_or_url?: string;
+  why?: string;
+}
+
+interface Props {
+  entries: Reading[];
+}
+
+const { entries } = Astro.props;
+---
+
+{
+  entries.length === 0 ? (
+    <p class="reading-empty">
+      {/* TODO(berke): add up to ~5 curated, verified readings for this module. */}
+      Readings pending
+    </p>
+  ) : (
+    <ol class="reading-list">
+      {entries.map((r) => (
+        <li class="reading">
+          <p class="reading__cite">
+            <span class="reading__authors">{r.authors || 'Author(s) pending'}</span>
+            {r.year ? <span class="reading__year"> ({r.year})</span> : null}.{' '}
+            <span class="reading__title">
+              {r.doi_or_url ? (
+                <a href={r.doi_or_url} rel="noopener">
+                  {r.title || 'Title pending'}
+                </a>
+              ) : (
+                r.title || 'Title pending'
+              )}
+            </span>
+            {r.venue ? <span class="reading__venue">. {r.venue}</span> : null}.
+          </p>
+          {r.why && r.why.trim().length > 0 ? (
+            <p class="reading__why">{r.why}</p>
+          ) : (
+            <p class="reading__why reading__why--todo">
+              {/* TODO(berke): one line on why this reading is on the list. */}
+              Why it's here: pending
+            </p>
+          )}
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+<style>
+  .reading-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-m);
+  }
+
+  .reading {
+    padding: var(--space-m);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper-raised);
+  }
+
+  .reading__cite {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: var(--step-0);
+    line-height: 1.45;
+  }
+
+  .reading__authors {
+    font-weight: 600;
+  }
+
+  .reading__title {
+    font-style: italic;
+  }
+
+  .reading__why {
+    margin: var(--space-s) 0 0;
+    padding-left: var(--space-s);
+    border-left: 3px solid var(--highlight);
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+
+  .reading__why--todo {
+    border-left-color: var(--line-strong);
+    color: var(--ink-faint);
+    font-family: var(--font-mono);
+  }
+
+  .reading-empty {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    color: var(--ink-faint);
+    padding: var(--space-m);
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius);
+    text-align: center;
+  }
+</style>

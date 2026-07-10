@@ -1,0 +1,129 @@
+---
+title: "Sampling distributions & the standard error"
+slug: "sampling-distributions"
+description: "Sampling distribution of the mean: standard error, CLT, small-sample instability."
+difficulty: 1
+tags: ["foundations", "inference", "standard error"]
+sim: "SamplingDistSim"
+column_roles: ["value"]
+status: "live"
+updated: 2026-07-08
+wikipedia:
+  title: "Sampling distribution"
+  url: "https://en.wikipedia.org/wiki/Sampling_distribution"
+  revision_url: "https://en.wikipedia.org/w/index.php?title=Sampling_distribution&oldid=1362360882"
+search_phrase: "Sampling distribution of the mean, interactive"
+---
+
+import WikiExcerpt from "../../components/core/WikiExcerpt.astro";
+import ReadingList from "../../components/core/ReadingList.astro";
+import SamplingDistSim from "../../components/sims/SamplingDistSim.svelte";
+
+## What is it
+
+<WikiExcerpt
+  article="Sampling distribution"
+  url="https://en.wikipedia.org/wiki/Sampling_distribution"
+  revisionUrl="https://en.wikipedia.org/w/index.php?title=Sampling_distribution&oldid=1362360882"
+>
+In statistics, a sampling distribution or finite-sample distribution is the probability distribution of a given random-sample-based statistic. For an arbitrarily large number of samples where each sample, involving multiple observations (data points), is separately used to compute one value of a statistic (for example, the sample mean or sample variance) per sample, the sampling distribution is the probability distribution of the values that the statistic takes on. In many contexts, only one sample (i.e., a set of observations) is observed, but the sampling distribution can be found theoretically.
+
+Sampling distributions are important in statistics because they provide a major simplification en route to statistical inference. More specifically, they allow analytical considerations to be based on the probability distribution of a statistic, rather than on the joint probability distribution of all the individual sample values.
+</WikiExcerpt>
+
+{/* TODO(berke): optional framing paragraph in Berke's own words goes here. */}
+
+## Play
+
+{/* TODO(berke): one-line orientation for the simulation (what to try first). */}
+
+<SamplingDistSim client:visible />
+
+$$
+\operatorname{SE}_{\bar{x}} = \frac{\sigma}{\sqrt{n}}
+$$
+
+<dl class="symbol-legend">
+  <div><dt>$\operatorname{SE}_{\bar{x}}$</dt><dd>standard error of the mean</dd></div>
+  <div><dt>$\sigma$</dt><dd>population standard deviation</dd></div>
+  <div><dt>$n$</dt><dd>sample size</dd></div>
+</dl>
+
+### With your data
+
+{/* TODO(berke): instructions for the upload flow. */}
+
+<SamplingDistSim client:visible mode="upload" />
+
+## Readings
+
+{/* TODO(berke): write each "why it's here" line; the component renders a TODO
+    placeholder until then. Every citation below is DOI-verified. */}
+
+<ReadingList
+  entries={[
+    {
+      authors: "Belia, S., Fidler, F., Williams, J., & Cumming, G.",
+      year: 2005,
+      title: "Researchers misunderstand confidence intervals and standard error bars",
+      venue: "Psychological Methods, 10(4), 389–396",
+      doi_or_url: "https://doi.org/10.1037/1082-989X.10.4.389",
+      why: "",
+    },
+    {
+      authors: "Cumming, G., Fidler, F., & Vaux, D. L.",
+      year: 2007,
+      title: "Error bars in experimental biology",
+      venue: "The Journal of Cell Biology, 177(1), 7–11",
+      doi_or_url: "https://doi.org/10.1083/jcb.200611141",
+      why: "",
+    },
+    {
+      authors: "Cumming, G.",
+      year: 2014,
+      title: "The new statistics: Why and how",
+      venue: "Psychological Science, 25(1), 7–29",
+      doi_or_url: "https://doi.org/10.1177/0956797613504966",
+      why: "",
+    },
+    {
+      authors: "Morey, R. D., Hoekstra, R., Rouder, J. N., Lee, M. D., & Wagenmakers, E.-J.",
+      year: 2016,
+      title: "The fallacy of placing confidence in confidence intervals",
+      venue: "Psychonomic Bulletin & Review, 23(1), 103–123",
+      doi_or_url: "https://doi.org/10.3758/s13423-015-0947-8",
+      why: "",
+    },
+    {
+      authors: "Cohen, J.",
+      year: 1994,
+      title: "The earth is round (p < .05)",
+      venue: "American Psychologist, 49(12), 997–1003",
+      doi_or_url: "https://doi.org/10.1037/0003-066X.49.12.997",
+      why: "",
+    },
+  ]}
+/>
+
+<style>{`
+  .symbol-legend {
+    display: grid;
+    gap: var(--space-2xs);
+    margin: var(--space-s) 0 0;
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+  .symbol-legend > div {
+    display: flex;
+    gap: var(--space-s);
+    align-items: baseline;
+  }
+  .symbol-legend dt {
+    min-width: 4.5rem;
+    margin: 0;
+    font-weight: 600;
+  }
+  .symbol-legend dd {
+    margin: 0;
+  }
+`}</style>

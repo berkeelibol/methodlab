@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const modules = (await getCollection('modules')).sort(
+  (a, b) => a.data.difficulty - b.data.difficulty
+);
+---
+
+<BaseLayout
+  title="MethodLab"
+  description="Interactive simulations of statistical methods for psychometrics. Runs entirely in the browser."
+>
+  <h1>MethodLab</h1>
+  <p class="intro">
+    Interactive simulations of statistical methods for psychometrics.
+    <!-- TODO(berke): homepage intro in Berke's own words. -->
+  </p>
+
+  <ul class="module-list">
+    {
+      modules.map((m) => (
+        <li>
+          <a href={`${import.meta.env.BASE_URL}modules/${m.data.slug}/`}>{m.data.title}</a>
+          <span class="module-list__desc">{` — ${m.data.description}`}</span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <style>
+    .intro {
+      color: var(--ink-soft);
+      margin: 0 0 var(--space-l);
+    }
+    .module-list {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+    .module-list li {
+      margin-bottom: var(--space-s);
+    }
+    .module-list__desc {
+      color: var(--ink-faint);
+      font-size: var(--step--1);
+    }
+  </style>
+</BaseLayout>
