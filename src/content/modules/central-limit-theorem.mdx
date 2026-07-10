@@ -1,0 +1,136 @@
+---
+title: "Central limit theorem: rate of convergence to normality"
+slug: "central-limit-theorem"
+description: "Rate of convergence to normality: skewness and kurtosis of the standardized mean vs n."
+difficulty: 1
+tags: ["foundations", "inference"]
+sim: "CltSim"
+column_roles: ["value"]
+status: "live"
+updated: 2026-07-10
+wikipedia:
+  title: "Central limit theorem"
+  url: "https://en.wikipedia.org/wiki/Central_limit_theorem"
+  revision_url: "https://en.wikipedia.org/w/index.php?title=Central_limit_theorem&oldid=1360994353"
+search_phrase: "central limit theorem simulation"
+---
+
+import WikiExcerpt from "../../components/core/WikiExcerpt.astro";
+import ReadingList from "../../components/core/ReadingList.astro";
+import CltSim from "../../components/sims/CltSim.svelte";
+
+## What is it
+
+<WikiExcerpt
+  article="Central limit theorem"
+  url="https://en.wikipedia.org/wiki/Central_limit_theorem"
+  revisionUrl="https://en.wikipedia.org/w/index.php?title=Central_limit_theorem&oldid=1360994353"
+>
+In probability theory, the central limit theorem (CLT) states that, under appropriate conditions, the distribution of a normalized version of the sample mean converges to a standard normal distribution. This holds even if the original variables themselves are not normally distributed. There are several versions of the CLT, each applying in the context of different conditions.
+
+The theorem is a key concept in probability theory because it implies that probabilistic and statistical methods that work for normal distributions can be applicable to many problems involving other types of distributions.
+
+This theorem has seen many changes during the formal development of probability theory. Previous versions of the theorem date back to 1811, but in its modern form it was only precisely stated in the 1920s.
+</WikiExcerpt>
+
+{/* TODO(berke): optional framing paragraph in Berke's own words goes here. */}
+
+## Play
+
+{/* TODO(berke): one-line orientation for the simulation (what to try first —
+    e.g. start on "Normal population" where Z is already exactly standard
+    normal at every n, then switch to "Skewed, small n" and read the
+    convergence panel's empirical skewness/kurtosis of Z against the
+    theoretical γ1/√n and γ2/n curves under "Reveal the generating model";
+    compare against "Skewed, large n" where both curves have collapsed
+    toward 0; try "Bimodal" and "Heavy-tailed" for two more shapes; watch the
+    raw-sum-vs-standardized-mean pair of charts to see the sum's variance
+    grow with n while the standardized mean's variance stays near 1). */}
+
+<CltSim client:visible />
+
+The finite-$n$ skewness/kurtosis of the sample mean and its standardization:
+
+$$
+\gamma_1(\bar{X}_n) = \frac{\gamma_1}{\sqrt{n}},
+\qquad
+\gamma_2(\bar{X}_n) = \frac{\gamma_2}{n},
+\qquad
+Z = \frac{\bar{X}_n - \mu}{\sigma / \sqrt{n}}
+$$
+
+<dl class="symbol-legend">
+  <div><dt>$\bar{X}_n$</dt><dd>sample mean of $n$ i.i.d. draws</dd></div>
+  <div><dt>$Z$</dt><dd>standardized sample mean</dd></div>
+  <div><dt>$\gamma_1$</dt><dd>population skewness</dd></div>
+  <div><dt>$\gamma_2$</dt><dd>population excess kurtosis</dd></div>
+  <div><dt>$\mu, \sigma$</dt><dd>population mean, standard deviation</dd></div>
+  <div><dt>$n$</dt><dd>sample size</dd></div>
+</dl>
+
+### With your data
+
+{/* TODO(berke): instructions for the upload flow (one numeric column, mapped
+    to "value"; it is treated as the population and resampled with
+    replacement at the chosen n; there is no theoretical γ1/√n, γ2/n curve
+    for arbitrary uploaded data, so only the empirical skewness/kurtosis of Z
+    is shown). */}
+
+<CltSim client:visible mode="upload" />
+
+## Readings
+
+{/* TODO(berke): write each "why it's here" line; the component renders a TODO
+    placeholder until then. Every citation below is DOI-verified (Crossref). */}
+
+<ReadingList
+  entries={[
+    {
+      authors: "Micceri, T.",
+      year: 1989,
+      title: "The unicorn, the normal curve, and other improbable creatures",
+      venue: "Psychological Bulletin, 105(1), 156–166",
+      doi_or_url: "https://doi.org/10.1037/0033-2909.105.1.156",
+      why: "",
+    },
+    {
+      authors: "Wilcox, R. R., & Keselman, H. J.",
+      year: 2003,
+      title: "Modern robust data analysis methods: Measures of central tendency",
+      venue: "Psychological Methods, 8(3), 254–274",
+      doi_or_url: "https://doi.org/10.1037/1082-989X.8.3.254",
+      why: "",
+    },
+    {
+      authors: "Bradley, J. V.",
+      year: 1980,
+      title: "Nonrobustness in classical tests on means and variances: A large-scale sampling study",
+      venue: "Bulletin of the Psychonomic Society, 15(4), 275–278",
+      doi_or_url: "https://doi.org/10.3758/BF03334531",
+      why: "",
+    },
+  ]}
+/>
+
+<style>{`
+  .symbol-legend {
+    display: grid;
+    gap: var(--space-2xs);
+    margin: var(--space-s) 0 0;
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+  .symbol-legend > div {
+    display: flex;
+    gap: var(--space-s);
+    align-items: baseline;
+  }
+  .symbol-legend dt {
+    min-width: 4.5rem;
+    margin: 0;
+    font-weight: 600;
+  }
+  .symbol-legend dd {
+    margin: 0;
+  }
+`}</style>

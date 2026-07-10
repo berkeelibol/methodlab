@@ -1,0 +1,139 @@
+---
+title: "Exploratory factor analysis"
+slug: "efa"
+description: "Extracting and rotating a k-factor loading matrix, and checking how many factors the data actually support."
+difficulty: 3
+tags: ["measurement", "psychometrics", "factor-analysis"]
+sim: "EfaSim"
+column_roles: ["item1", "item2", "item3", "item4", "item5", "item6", "item7", "item8"]
+status: "live"
+updated: 2026-07-10
+wikipedia:
+  title: "Exploratory factor analysis"
+  url: "https://en.wikipedia.org/wiki/Exploratory_factor_analysis"
+  revision_url: "https://en.wikipedia.org/w/index.php?title=Exploratory_factor_analysis&oldid=1324275473"
+search_phrase: "exploratory factor analysis"
+---
+
+import WikiExcerpt from "../../components/core/WikiExcerpt.astro";
+import ReadingList from "../../components/core/ReadingList.astro";
+import EfaSim from "../../components/sims/EfaSim.svelte";
+
+## What is it
+
+<WikiExcerpt
+  article="Exploratory factor analysis"
+  url="https://en.wikipedia.org/wiki/Exploratory_factor_analysis"
+  revisionUrl="https://en.wikipedia.org/w/index.php?title=Exploratory_factor_analysis&oldid=1324275473"
+>
+In multivariate statistics, exploratory factor analysis (EFA) is a statistical method used to uncover the underlying structure of a relatively large set of variables. EFA is a technique within factor analysis whose overarching goal is to identify the underlying relationships between measured variables. It is commonly used by researchers when developing a scale (a scale is a collection of questions used to measure a particular research topic) and serves to identify a set of latent constructs underlying a battery of measured variables. It should be used when the researcher has no a priori hypothesis about factors or patterns of measured variables. Measured variables are any one of several attributes of people that may be observed and measured. Examples of measured variables could be the physical height, weight, and pulse rate of a human being. Usually, researchers would have a large number of measured variables, which are assumed to be related to a smaller number of "unobserved" factors. Researchers must carefully consider the number of measured variables to include in the analysis. EFA procedures are more accurate when each factor is represented by multiple measured variables in the analysis.
+
+EFA is based on the common factor model. In this model, manifest variables are expressed as a function of common factors, unique factors, and errors of measurement. Each unique factor influences only one manifest variable, and does not explain correlations between manifest variables. Common factors influence more than one manifest variable and "factor loadings" are measures of the influence of a common factor on a manifest variable. For the EFA procedure, we are more interested in identifying the common factors and the related manifest variables.
+
+EFA assumes that any indicator/measured variable may be associated with any factor. When developing a scale, researchers should use EFA first before moving on to confirmatory factor analysis. EFA is essential to determine underlying factors/constructs for a set of measured variables; while confirmatory factor analysis allows the researcher to test the hypothesis that a relationship between the observed variables and their underlying latent factor(s)/construct(s) exists.
+</WikiExcerpt>
+
+{/* TODO(berke): optional framing paragraph in Berke's own words goes here. */}
+
+## Play
+
+{/* TODO(berke): one-line orientation for the simulation (what to try first —
+    e.g. start on "Clean 2-factor structure" and compare the rotated loadings
+    to the true model under "Reveal the generating model"; switch to "Weak
+    loadings" and watch the congruence coefficient drop; then "Tiny n:
+    unstable structure" and see parallel analysis stop agreeing with the true
+    k). */}
+
+<EfaSim client:visible />
+
+The common factor model and each item's unique variance (Fabrigar et al. 1999):
+
+$$
+x_i = \sum_{k=1}^{K} \lambda_{ik} f_k + e_i,
+\qquad
+\psi_i = 1 - \sum_{k=1}^{K} \lambda_{ik}^2
+$$
+
+<dl class="symbol-legend">
+  <div><dt>$x_i$</dt><dd>standardized score on item $i$</dd></div>
+  <div><dt>$f_k$</dt><dd>score on common factor $k$</dd></div>
+  <div><dt>$\lambda_{ik}$</dt><dd>loading of item $i$ on factor $k$</dd></div>
+  <div><dt>$e_i$</dt><dd>unique factor (error) for item $i$</dd></div>
+  <div><dt>$\psi_i$</dt><dd>unique variance of item $i$</dd></div>
+  <div><dt>$K$</dt><dd>number of common factors</dd></div>
+</dl>
+
+### With your data
+
+{/* TODO(berke): instructions for the upload flow (wide format: one row per
+    case, one column per item; choose the item count and map 6–12 numeric
+    item columns; rows with any blank or non-numeric item cell are dropped
+    with a count; choose how many factors to extract; when the kept sample
+    size n is not greater than p the correlation matrix cannot be factored). */}
+
+<EfaSim client:visible mode="upload" />
+
+## Readings
+
+{/* TODO(berke): write each "why it's here" line; the component renders a TODO
+    placeholder until then. Every citation below is DOI-verified (Crossref). */}
+
+<ReadingList
+  entries={[
+    {
+      authors: "Fabrigar, L. R., Wegener, D. T., MacCallum, R. C., & Strahan, E. J.",
+      year: 1999,
+      title: "Evaluating the use of exploratory factor analysis in psychological research",
+      venue: "Psychological Methods, 4(3), 272–299",
+      doi_or_url: "https://doi.org/10.1037/1082-989X.4.3.272",
+      why: "",
+    },
+    {
+      authors: "Horn, J. L.",
+      year: 1965,
+      title: "A rationale and test for the number of factors in factor analysis",
+      venue: "Psychometrika, 30(2), 179–185",
+      doi_or_url: "https://doi.org/10.1007/BF02289447",
+      why: "",
+    },
+    {
+      authors: "Preacher, K. J., & MacCallum, R. C.",
+      year: 2003,
+      title: "Repairing Tom Swift's electric factor analysis machine",
+      venue: "Understanding Statistics, 2(1), 13–43",
+      doi_or_url: "https://doi.org/10.1207/S15328031US0201_02",
+      why: "",
+    },
+    {
+      authors: "Costello, A. B., & Osborne, J.",
+      year: 2005,
+      title: "Best practices in exploratory factor analysis: Four recommendations for getting the most from your analysis",
+      venue: "Practical Assessment, Research, and Evaluation, 10(1)",
+      doi_or_url: "https://doi.org/10.7275/jyj1-4868",
+      why: "",
+    },
+  ]}
+/>
+
+<style>{`
+  .symbol-legend {
+    display: grid;
+    gap: var(--space-2xs);
+    margin: var(--space-s) 0 0;
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+  .symbol-legend > div {
+    display: flex;
+    gap: var(--space-s);
+    align-items: baseline;
+  }
+  .symbol-legend dt {
+    min-width: 4.5rem;
+    margin: 0;
+    font-weight: 600;
+  }
+  .symbol-legend dd {
+    margin: 0;
+  }
+`}</style>

@@ -1,0 +1,142 @@
+---
+title: "Confirmatory factor analysis: the one-factor model"
+slug: "cfa-one-factor"
+description: "Fits a one-factor CFA to correlation data via maximum likelihood; chi-square, RMSEA, and a misspecification demo."
+difficulty: 4
+tags: ["measurement", "psychometrics", "factor-analysis"]
+sim: "CfaSim"
+column_roles: ["item1", "item2", "item3", "item4", "item5", "item6", "item7", "item8", "item9", "item10"]
+status: "live"
+updated: 2026-07-10
+wikipedia:
+  title: "Confirmatory factor analysis"
+  url: "https://en.wikipedia.org/wiki/Confirmatory_factor_analysis"
+  revision_url: "https://en.wikipedia.org/w/index.php?title=Confirmatory_factor_analysis&oldid=1343818203"
+search_phrase: "one-factor confirmatory factor analysis"
+---
+
+import WikiExcerpt from "../../components/core/WikiExcerpt.astro";
+import ReadingList from "../../components/core/ReadingList.astro";
+import CfaSim from "../../components/sims/CfaSim.svelte";
+
+## What is it
+
+<WikiExcerpt
+  article="Confirmatory factor analysis"
+  url="https://en.wikipedia.org/wiki/Confirmatory_factor_analysis"
+  revisionUrl="https://en.wikipedia.org/w/index.php?title=Confirmatory_factor_analysis&oldid=1343818203"
+>
+In statistics, confirmatory factor analysis (CFA) is a special form of factor analysis, most commonly used in social science research. It is used to test whether measures of a construct are consistent with a researcher's understanding of the nature of that construct (or factor). As such, the objective of confirmatory factor analysis is to test whether the data fit a hypothesized measurement model. This hypothesized model is based on theory and/or previous analytic research. CFA was first developed by Jöreskog (1969) and has built upon and replaced older methods of analyzing construct validity such as the MTMM Matrix as described in Campbell & Fiske (1959).
+
+In confirmatory factor analysis, the researcher first develops a hypothesis about what factors they believe are underlying the measures used (e.g., "Depression" being the factor underlying the Beck Depression Inventory and the Hamilton Rating Scale for Depression) and may impose constraints on the model based on these a priori hypotheses. By imposing these constraints, the researcher is forcing the model to be consistent with their theory. For example, if it is posited that there are two factors accounting for the covariance in the measures, and that these factors are unrelated to each other, the researcher can create a model where the correlation between factor A and factor B is constrained to zero. Model fit measures could then be obtained to assess how well the proposed model captured the covariance between all the items or measures in the model. If the constraints the researcher has imposed on the model are inconsistent with the sample data, then the results of statistical tests of model fit will indicate a poor fit, and the model will be rejected. If the fit is poor, it may be due to some items measuring multiple factors. It might also be that some items within a factor are more related to each other than others.
+
+For some applications, the requirement of "zero loadings" (for indicators not supposed to load on a certain factor) has been regarded as too strict. A newly developed analysis method, "exploratory structural equation modeling", specifies hypotheses about the relation between observed indicators and their supposed primary latent factors while allowing for estimation of loadings with other latent factors as well.
+</WikiExcerpt>
+
+{/* TODO(berke): optional framing paragraph in Berke's own words goes here. */}
+
+## Play
+
+{/* TODO(berke): one-line orientation for the simulation (what to try first —
+    e.g. start on "Good fit, large n" and read the fitted path diagram against
+    "Reveal the generating model"; switch to "Weak loadings, small n" and watch
+    the loadings drift from truth; then "Model misspecification" and see
+    chi-square/df and RMSEA jump when a true two-factor structure is fit with
+    one factor; drag n down to p or below to trigger the singular-correlation
+    warning). */}
+
+<CfaSim client:visible />
+
+Maximum-likelihood fit function, chi-square, and RMSEA (Hu & Bentler 1999; MacCallum, Browne & Sugawara 1996):
+
+$$
+F_{\mathrm{ML}}(\theta) = \ln|\Sigma(\theta)| + \mathrm{tr}\!\left(S\,\Sigma(\theta)^{-1}\right) - \ln|S| - p,
+\qquad
+\chi^2 = (n-1)\,F_{\mathrm{ML}},
+\qquad
+\mathrm{RMSEA} = \sqrt{\max\!\left(0,\ \frac{\chi^2/df - 1}{n-1}\right)}
+$$
+
+<dl class="symbol-legend">
+  <div><dt>$\theta$</dt><dd>the $p$ trial loadings $\lambda_i$</dd></div>
+  <div><dt>$\Sigma(\theta)$</dt><dd>model-implied correlation matrix at $\theta$: 1 on the diagonal, $\lambda_i\lambda_j$ off-diagonal</dd></div>
+  <div><dt>$S$</dt><dd>sample correlation matrix of the $p$ items</dd></div>
+  <div><dt>$p$</dt><dd>number of items</dd></div>
+  <div><dt>$n$</dt><dd>number of observations</dd></div>
+  <div><dt>$df$</dt><dd>$p(p-1)/2 - p$, unique correlations minus free loadings</dd></div>
+</dl>
+
+### With your data
+
+{/* TODO(berke): instructions for the upload flow (wide format: one row per
+    case, one column per item; choose the item count and map 5–10 numeric item
+    columns; rows with any blank or non-numeric item cell are dropped with a
+    count; when the kept sample size n is not greater than p the sample
+    correlation matrix is singular and the fit function is undefined). */}
+
+<CfaSim client:visible mode="upload" />
+
+## Readings
+
+{/* TODO(berke): write each "why it's here" line; the component renders a TODO
+    placeholder until then. Every citation below is DOI- or publisher-page-verified. */}
+
+<ReadingList
+  entries={[
+    {
+      authors: "Hu, L., & Bentler, P. M.",
+      year: 1999,
+      title: "Cutoff criteria for fit indexes in covariance structure analysis: Conventional criteria versus new alternatives",
+      venue: "Structural Equation Modeling: A Multidisciplinary Journal, 6(1), 1–55",
+      doi_or_url: "https://doi.org/10.1080/10705519909540118",
+      why: "",
+    },
+    {
+      authors: "MacCallum, R. C., Browne, M. W., & Sugawara, H. M.",
+      year: 1996,
+      title: "Power analysis and determination of sample size for covariance structure modeling",
+      venue: "Psychological Methods, 1(2), 130–149",
+      doi_or_url: "https://doi.org/10.1037/1082-989X.1.2.130",
+      why: "",
+    },
+    {
+      authors: "Brown, T. A.",
+      year: 2015,
+      title: "Confirmatory Factor Analysis for Applied Research",
+      venue: "2nd ed. Guilford Press",
+      doi_or_url: "https://www.guilford.com/books/Confirmatory-Factor-Analysis-for-Applied-Research/Timothy-Brown/9781462515363",
+      why: "",
+    },
+    {
+      authors: "Kline, R. B.",
+      year: 2023,
+      title: "Principles and Practice of Structural Equation Modeling",
+      venue: "5th ed. Guilford Press",
+      doi_or_url: "https://www.guilford.com/books/Principles-and-Practice-of-Structural-Equation-Modeling/Rex-Kline/9781462552009",
+      why: "",
+    },
+  ]}
+/>
+
+<style>{`
+  .symbol-legend {
+    display: grid;
+    gap: var(--space-2xs);
+    margin: var(--space-s) 0 0;
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+  .symbol-legend > div {
+    display: flex;
+    gap: var(--space-s);
+    align-items: baseline;
+  }
+  .symbol-legend dt {
+    min-width: 4.5rem;
+    margin: 0;
+    font-weight: 600;
+  }
+  .symbol-legend dd {
+    margin: 0;
+  }
+`}</style>

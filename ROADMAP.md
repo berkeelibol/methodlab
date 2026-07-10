@@ -67,7 +67,9 @@ Interactive psychometrics/statistics-learning platform + PhD portfolio site.
 | 6 | p-values | Distribution of p under H0/H1, optional stopping inflation | ✅ done 2026-07-10 (116 tests; smartypants disabled site-wide for verbatim excerpts) |
 | 7 | Bayesian updating | Prior × likelihood → posterior (conjugate cases), prior-sensitivity | ✅ done 2026-07-10 (146 tests, R-anchored quantiles; orchestrator trimmed 2 prose blocks to captions) |
 | 8 | Network models (psychometrics) | Gaussian graphical model / partial-correlation network, edge instability at small n | ✅ done 2026-07-10 (170 tests; orchestrator trimmed caption) |
-| 9 | EFA | k-factor generator, scree/parallel analysis, loadings + rotation | ⏳ in progress |
+| 9 | EFA | k-factor generator, scree/parallel analysis, loadings + rotation | ⏳ in progress (Sonnet 5, 2026-07-10) |
+| 10 | CFA — one-factor model | Fit a one-factor CFA to a correlation matrix; χ², df, RMSEA; misspecification demo (fit a true 2-factor structure with 1 factor) | ⏳ in progress (Sonnet 5, 2026-07-10) |
+| 11 | Central limit theorem | Rate of convergence to normality (skewness/kurtosis of the sampling distribution vs closed-form γ₁/√n, γ₂/n) across a wide shape gallery incl. bimodal/heavy-tailed; distinct from Module 1's SE focus | ⏳ in progress (Sonnet 5, 2026-07-10) |
 
 ## Build process
 
